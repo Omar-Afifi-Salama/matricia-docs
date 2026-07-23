@@ -1,0 +1,11 @@
+:root {
+    --accent-color: rgb(0, 30, 255);
+
+    --text-color-main: rgb(50, 50, 50);
+    --text-color-muted: rgb(60, 60, 60);
+
+    --background-color-main: rgb(230, 230, 230);
+    --background-color-surf: rgb(255, 255, 255);
+
+    --border-color-main: rgb(15, 15, 15);
+}

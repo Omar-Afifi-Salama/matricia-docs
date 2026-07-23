@@ -1,0 +1,323 @@
+/* ==========================================================================
+   1. GLOBAL & PAGE SETUP
+   ========================================================================== */
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #121212; /* Default dark background */
+    color: #ffffff;
+    font-family:
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Oxygen,
+        Ubuntu,
+        Cantarell,
+        sans-serif;
+    overflow-x: clip; /* Fixes horizontal scroll without breaking sticky headers */
+}
+
+/* Base Page Wrapper */
+.home-page {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* Inner Centering Container (Enforces alignment across all full-width sections) */
+.section-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem;
+    margin-block-end: 5rem;
+}
+
+/* ==========================================================================
+   2. ALTERNATING FULL-WIDTH SECTIONS
+   ========================================================================== */
+
+/* Dark Section Block */
+.section-dark {
+    background-color: #121212;
+    color: #ffffff;
+
+    .hero-subtitle,
+    .section-subtitle {
+        color: #a1a1aa;
+    }
+}
+
+/* Off-White Section Block */
+.section-light {
+    background-color: #f4f4f5;
+    color: #09090b;
+
+    .section-header h2 {
+        color: #09090b;
+    }
+
+    .section-header p {
+        color: #52525b;
+    }
+}
+
+/* ==========================================================================
+   3. HERO SECTION & GRID LAYOUT
+   ========================================================================== */
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr; /* Matrix Visual on left, Text on right */
+    align-items: stretch; /* Allows matrix wrapper to match text column height */
+    gap: 3.5rem;
+}
+
+.hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    max-height: 340px;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.25rem;
+}
+
+.hero-title {
+    font-size: 3.25rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: #ffffff;
+    margin: 0;
+
+    .highlight {
+        color: #38bdf8; /* Accent Cyan/Blue */
+    }
+}
+
+.hero-subtitle {
+    font-size: 1.15rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* ==========================================================================
+   4. UI COMPONENTS (Badge, Buttons, & Feature Cards)
+   ========================================================================== */
+
+/* Badge Styling */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    max-width: fit-content;
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    white-space: nowrap;
+
+    color: #38bdf8;
+    background-color: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.15);
+    transition: all 0.2s ease;
+
+    &:hover {
+        background-color: rgba(56, 189, 248, 0.18);
+        border-color: rgba(56, 189, 248, 0.4);
+        box-shadow: 0 0 16px rgba(56, 189, 248, 0.25);
+    }
+}
+
+/* Action Button Container */
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.75rem;
+}
+
+/* Base Button Styles */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    outline: none;
+
+    &:focus-visible {
+        box-shadow:
+            0 0 0 2px #121212,
+            0 0 0 4px #38bdf8;
+    }
+
+    &:active {
+        transform: scale(0.97);
+    }
+}
+
+/* Primary Button */
+.btn-primary {
+    background-color: #ffffff;
+    color: #09090b;
+    border: 1px solid #ffffff;
+    box-shadow: 0 4px 14px rgba(255, 255, 255, 0.15);
+
+    &:hover {
+        background-color: #e4e4e7;
+        border-color: #e4e4e7;
+        box-shadow: 0 6px 20px rgba(255, 255, 255, 0.25);
+        transform: translateY(-1px);
+    }
+}
+
+/* Secondary Button */
+.btn-secondary {
+    background-color: rgba(26, 26, 26, 0.8);
+    color: #a1a1aa;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+
+    &:hover {
+        color: #ffffff;
+        background-color: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.3);
+        transform: translateY(-1px);
+    }
+}
+
+/* Feature Cards (Used in Section Light) */
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+}
+
+.feature-card {
+    background-color: #ffffff;
+    border: 1px solid #e4e4e7;
+    border-radius: 16px;
+    padding: 1.75rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+
+    h3 {
+        margin-top: 0;
+        font-size: 1.2rem;
+        color: #09090b;
+    }
+
+    p {
+        margin-bottom: 0;
+        color: #71717a;
+        line-height: 1.5;
+        font-size: 0.95rem;
+    }
+}
+
+/* Installation Code Box */
+.code-box {
+    display: inline-block;
+    margin-top: 1.5rem;
+    background-color: rgba(26, 26, 26, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-family: "Fira Code", monospace;
+    color: #38bdf8;
+    font-size: 1rem;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* ==========================================================================
+   5. MOBILE RESPONSIVENESS (< 768px)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    .section-container {
+        padding: 3rem 1rem;
+    }
+
+    .hero-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 2.5rem;
+    }
+
+    /* 1. Hero Text renders FIRST on mobile */
+    .hero-content {
+        order: 1;
+        align-items: center;
+        text-align: center;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    /* 2. Matrix Animation renders SECOND on mobile */
+    .hero-visual {
+        order: 2;
+        width: 100%;
+        min-height: 320px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.code-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+    text-align: left;
+}
+
+.code-card {
+    background-color: rgba(26, 26, 26, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+
+    h4 {
+        margin-top: 0;
+        margin-bottom: 0.75rem;
+        font-size: 1.1rem;
+        color: #ffffff;
+    }
+}
+
+@media (max-width: 900px) {
+    .code-preview-grid {
+        grid-template-columns: 1fr;
+    }
+}

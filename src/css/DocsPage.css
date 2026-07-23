@@ -1,0 +1,84 @@
+/* Outer layout container */
+.docs-container {
+    display: flex;
+    /* max-width: 1400px; */
+    min-height: calc(100vh - 70px); /* Extends viewport down below navbar */
+    margin: 0 auto;
+}
+
+/* Main Content & Breadcrumbs */
+.docs-content {
+    flex: 1;
+    min-width: 0;
+    padding: 2rem 3rem 5rem 3rem;
+}
+
+.breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: #a1a1aa;
+    margin-bottom: 2rem;
+
+    a {
+        color: #a1a1aa;
+        text-decoration: none;
+        &:hover {
+            color: #ffffff;
+        }
+        margin-inline: 0.5rem;
+    }
+
+    .separator {
+        color: rgba(255, 255, 255, 0.2);
+    }
+
+    .current-page {
+        color: #ffffff;
+        font-weight: 500;
+        margin-inline: 0.5rem;
+    }
+}
+
+.markdown-body {
+    color: #e4e4e7;
+    line-height: 1.7;
+
+    h1,
+    h2,
+    h3 {
+        color: #ffffff;
+        margin-top: 2rem;
+        margin-bottom: 1rem;
+    }
+
+    .inline-code {
+        background-color: rgba(255, 255, 255, 0.1);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-family: "Fira Code", monospace;
+        font-size: 0.9em;
+        color: #38bdf8;
+    }
+}
+
+/* Mobile Overrides */
+@media (max-width: 768px) {
+    .docs-container {
+        flex-direction: column;
+        min-height: auto;
+    }
+
+    .docs-sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .docs-content {
+        padding: 1.5rem;
+    }
+}

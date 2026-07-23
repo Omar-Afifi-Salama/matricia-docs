@@ -1,0 +1,77 @@
+/* Dark card container matching the navbar color */
+.matrix-wrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem 3rem; /* Scaled up padding */
+    background-color: rgba(26, 26, 26, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    width: 100%;
+    max-width: 420px; /* Bigger layout footprint */
+    height: 100%; /* Stretch to fill full parent height */
+    min-height: 340px; /* Ensures a good default height on mobile */
+}
+
+.matrix-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Scaled up Brackets */
+.matrix-brackets {
+    position: relative;
+    z-index: 2;
+    padding: 8px 18px;
+
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 10px;
+        border: 3px solid #ffffff;
+        filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.8));
+    }
+
+    &::before {
+        left: 0;
+        border-right: none;
+        border-radius: 8px 0 0 8px;
+    }
+
+    &::after {
+        right: 0;
+        border-left: none;
+        border-radius: 0 8px 8px 0;
+    }
+}
+
+.matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px 24px; /* Larger spacing between numbers */
+}
+
+/* Bigger, high-contrast numbers */
+.matrix-cell {
+    font-family: "Fira Code", monospace;
+    font-weight: 700;
+    font-size: 1.4rem; /* Scaled up font size */
+    color: #ffffff;
+    text-align: center;
+    min-width: 48px;
+
+    -webkit-text-stroke: 1px #000000;
+    text-shadow:
+        0 0 4px #000000,
+        0 0 8px #000000;
+}
